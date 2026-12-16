@@ -1,7 +1,8 @@
 package cl.vet.db;
 import java.sql.*;
 public final class Conexion {
-    private static final String URL = "jdbc:oracle:thin:@psmbd_low?TNS_ADMIN=C:/Users/Giovanni/Downloads/Wallet_PSMBD_b";
+    private static final String WALLET_DIR = System.getenv().getOrDefault("TNS_ADMIN", "C:/Users/Giovanni/Downloads/Wallet_PSMBD_b");
+    private static final String URL = "jdbc:oracle:thin:@psmbd_low?TNS_ADMIN=" + WALLET_DIR;
     private static final String USUARIO = "GIOVANNITAPIA";
     private static final String CLAVE = System.getenv().getOrDefault("DB_PASSWORD", "");
     private Conexion() { }
